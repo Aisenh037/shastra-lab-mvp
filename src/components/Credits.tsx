@@ -127,14 +127,14 @@ export function CreditsBadge() {
     <>
       <button
         onClick={() => setOpen(true)}
-        className="flex w-full items-center justify-between rounded-lg px-4 py-2 text-sm hover:bg-sidebar-accent transition-colors"
+        className="mb-2 flex w-full items-center justify-between rounded-md border border-sidebar-border bg-sidebar-accent/40 px-3 py-2 text-sm text-sidebar-foreground transition-colors hover:bg-sidebar-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
         aria-label="Evaluations left. Buy more."
       >
         <span className="flex items-center gap-2">
-          <Coins className="h-4 w-4" />
+          <Coins className="h-4 w-4 text-sidebar-primary" />
           {loading || credits === null ? "…" : `${credits} evaluation${credits === 1 ? "" : "s"} left`}
         </span>
-        <span className="text-xs font-semibold underline">Buy</span>
+        <span className="text-xs font-semibold text-sidebar-primary">Buy</span>
       </button>
       <BuyCreditsDialog open={open} onOpenChange={setOpen} />
     </>
